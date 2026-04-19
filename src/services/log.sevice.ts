@@ -17,6 +17,10 @@ type SearchParams = {
   spanId?: string;
   commit?: string;
   parentResourceId?: string;
+  timestampStart?: string;
+  timestampEnd?: string;
+  from: number;
+  size: number;
 };
 
 export async function searchLogs(params: SearchParams) {
@@ -79,6 +83,17 @@ export async function searchLogs(params: SearchParams) {
     });
   }
 
+  if (params.timestampStart || params.timestampEnd) {
+    filter.push({
+      range: {
+        timestamp: {
+          ...(params.timestampStart && { gte: params.timestampStart }),
+          ...(params.timestampEnd && { lte: params.timestampEnd }),
+        },
+      },
+    });
+  }
+
   const query = {
     bool: {
       must,
@@ -89,7 +104,20 @@ export async function searchLogs(params: SearchParams) {
   const { hits } = await esClient.search({
     index: env.ELASTICSEARCH_INDEX,
     query,
+    from: params.from,
+    size: params.size,
+    sort: [
+      {
+        timestamp: "desc",
+      },
+    ],
   });
 
-  return hits.hits.map((hit) => hit._source);
+  const total = typeof hits.total === 'number' ? hits.total : (hits.total?.value ?? 0);
+  const logs = hits.hits.map((hit) => hit._source as LogInput);
+  
+  return {
+    total,
+    logs,
+  };
 }

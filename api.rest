@@ -1,6 +1,6 @@
 @baseURL = http://localhost:3000
 
-# Ingest Log Entry
+### Ingest Log Entry
 POST {{baseURL}}/api/log/ingest
 Content-Type: application/json
 
@@ -17,9 +17,18 @@ Content-Type: application/json
   }
 }
 
-###
+### warn log with minimal fields
+POST {{baseURL}}/api/log/ingest
+Content-Type: application/json
 
-# try breaking the endpoint with missing fields
+{
+  "level": "warn",
+  "message": "High memory usage detected",
+  "resourceId": "server-5678",
+  "timestamp": "2023-09-15T08:05:00Z"
+}
+
+### try breaking the endpoint with missing fields
 POST {{baseURL}}/api/log/ingest
 Content-Type: application/json
 
@@ -29,4 +38,11 @@ Content-Type: application/json
 }
 
 ### Get Logs with Search Query
-GET {{baseURL}}/api/log/search?parentResourceId=server-0987
+GET {{baseURL}}/api/log/search?level=warn
+
+### Date range search
+GET {{baseURL}}/api/log/search?timestampStart=2023-09-15T00:00:00Z&timestampEnd=2023-09-16T00:00:00Z
+
+
+### Search with pagination
+GET {{baseURL}}/api/log/search?from=0&size=2
