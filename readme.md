@@ -15,7 +15,7 @@ A full-stack log ingestion and search system.
 ### Backend
 
 ```bash
-git clone <backend-repo-url>
+git clone https://github.com/Bhupen12/log-ingestor-api.git
 cd <backend-folder>
 pnpm i
 docker compose up -d
