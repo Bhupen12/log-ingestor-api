@@ -41,7 +41,7 @@ Use it to test ingestion and search APIs.
 ### Frontend
 
 ```bash
-git clone <frontend-repo-url>
+git clone https://github.com/Bhupen12/log-ingestor-ui.git
 cd <frontend-folder>
 pnpm i
 pnpm dev
