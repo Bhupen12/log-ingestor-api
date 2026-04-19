@@ -27,3 +27,6 @@ Content-Type: application/json
   "level": "error",
   "message": "Failed to connect to DB"
 }
+
+### Get Logs with Search Query
+GET {{baseURL}}/api/log/search?metadata=server-0945
