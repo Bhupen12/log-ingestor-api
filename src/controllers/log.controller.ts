@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 
-import { LogSchema } from "@/schemas/log.schema";
+import { LogSchema, searchQuerySchema } from "@/schemas/log.schema";
 import { indexLog, searchLogs } from "@/services/log.sevice";
 import { logger } from "@/config/logger";
 
@@ -32,16 +32,17 @@ export async function ingestLog(req: Request, res: Response) {
 }
 
 export async function searchLogsHandler(req: Request, res: Response) {
+  const parsed = searchQuerySchema.safeParse(req.query);
+
+  if (!parsed.success) {
+    return res.status(400).json({
+      message: "Invalid search query parameters",
+      errors: parsed.error.flatten(),
+    });
+  }
+
   try {
-    const results = await searchLogs({
-      message: req.query.message as string,
-      level: req.query.level as string,
-      resourseId: req.query.resourceId as string,
-      traceId: req.query.traceId as string,
-      spanId: req.query.spanId as string,
-      commit: req.query.commit as string,
-      parentResourceId: req.query.parentResourceId as string,
-    })
+    const results = await searchLogs(parsed.data);
 
     return res.status(200).json({
       message: "Logs retrieved successfully",

@@ -29,4 +29,4 @@ Content-Type: application/json
 }
 
 ### Get Logs with Search Query
-GET {{baseURL}}/api/log/search?metadata=server-0945
+GET {{baseURL}}/api/log/search?parentResourceId=server-0987

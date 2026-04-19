@@ -14,3 +14,15 @@ export const LogSchema = z.object({
 });
 
 export type LogInput = z.infer<typeof LogSchema>;
+
+export const searchQuerySchema = z.object({
+  message: z.string().optional(),
+  level: z.string().optional(),
+  resourceId: z.string().optional(),
+  traceId: z.string().optional(),
+  spanId: z.string().optional(),
+  commit: z.string().optional(),
+  parentResourceId: z.string().optional(),
+}).strict();
+
+export type SearchQuery = z.infer<typeof searchQuerySchema>;
